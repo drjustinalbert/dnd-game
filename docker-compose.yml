@@ -1,0 +1,42 @@
+conda run -n dnd-gpu hf auth loginversion: '3.8'
+services:
+  express:
+    build: ./express-gateway
+    ports:
+      - '3000:3000'
+    environment:
+      - FASTAPI_URL=http://fastapi:8001/infer
+      - PORT=3000
+    depends_on:
+      - fastapi
+
+  fastapi:
+    build: ./fastapi-infer
+    ports:
+      - '8001:8001'
+    environment:
+      - PORT=8001
+      - DATABASE_URL=postgresql://dev:devpass@postgres:5432/dnd
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: dev
+      POSTGRES_PASSWORD: devpass
+      POSTGRES_DB: dnd
+    ports:
+      - '5432:5432'
+
+  redis:
+    image: redis:7
+    ports:
+      - '6379:6379'
+
+  frontend:
+    build: ./frontend
+    ports:
+      - '5173:5173'
+    environment:
+      - VITE_API_BASE=http://localhost:3000
