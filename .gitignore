@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+
+# Virtual envs
+local_model/.venv/
+
+# Node
+node_modules/
+frontend/node_modules/
+
+# Model artifacts and caches
+local_model/models/
+local_model/*.ckpt
+local_model/*.safetensors
+
+# Env files
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

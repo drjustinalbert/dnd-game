@@ -1,4 +1,4 @@
-conda run -n dnd-gpu hf auth loginversion: '3.8'
+version: '3.8'
 services:
   express:
     build: ./express-gateway
@@ -17,6 +17,17 @@ services:
     environment:
       - PORT=8001
       - DATABASE_URL=postgresql://dev:devpass@postgres:5432/dnd
+      # AI server settings (optional) - if set, FastAPI will forward /infer to this server
+      - AI_SERVER_URL=
+      - AI_API_KEY=
+      - AI_MODEL=
+      - AI_DEFAULT_SYSTEM_PROMPT=You are the assistant and are talking to the user.
+      - AI_FETCH_TIMEOUT_MS=60000
+      - AI_FETCH_RETRIES=1
+      - AI_MAX_CONTEXT_MESSAGES=20
+      # ComfyUI (optional) for image generation proxy
+      - COMFY_URL=
+      - COMFY_WS_URL=
     depends_on:
       - postgres
 
